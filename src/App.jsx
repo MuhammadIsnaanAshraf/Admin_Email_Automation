@@ -18,6 +18,7 @@ import CampaignSends from './pages/CampaignSends.jsx'
 import AdminAllSends from './pages/AdminAllSends.jsx'
 import AdminLogs from './pages/AdminLogs.jsx'
 import AdminSettings from './pages/AdminSettings.jsx'
+import AdminAgencies from './pages/AdminAgencies.jsx'
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
                 <Route path="/users" element={<AdminUsers />} />
                 <Route path="/users/:id" element={<UserDetail />} />
                 <Route path="/subscriptions" element={<AdminSubscriptions />} />
+                <Route path="/agencies" element={<AdminAgencies />} />
                 <Route path="/templates" element={<AdminTemplates />} />
                 <Route path="/templates/:id" element={<TemplateDetail />} />
                 <Route path="/campaigns" element={<AdminCampaigns />} />

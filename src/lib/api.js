@@ -151,3 +151,22 @@ export function startTrial(userId, { days, note }) {
     body: JSON.stringify({ days, note }),
   })
 }
+
+// ── Agencies ──
+// Agency logins manage several Gmail accounts. New ones start 'pending' until
+// approved here; each has its own limit on how many accounts it may attach.
+
+export function listAgencies({ status = 'all', search = '', page = 1, pageSize = 50, signal } = {}) {
+  const qs = new URLSearchParams({ status, page: String(page), pageSize: String(pageSize) })
+  if (search) qs.set('search', search)
+  return request(`/admin/agencies?${qs.toString()}`, { signal })
+}
+
+// patch: { status?: 'active'|'rejected'|'suspended'|'pending', maxSubAccounts?: number, note?: string }
+export function updateAgency(id, patch) {
+  return request(`/admin/agencies/${id}`, { method: 'PATCH', body: JSON.stringify(patch) })
+}
+
+export function getAgencyAccounts(id) {
+  return request(`/admin/agencies/${id}/accounts`)
+}
