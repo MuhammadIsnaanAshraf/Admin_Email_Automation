@@ -168,6 +168,12 @@ export default function AdminUsers() {
                 <div className="au-row__cell au-row__cell--gmail">
                   {u.gmailConnected ? (
                     <span className="au-gmail au-gmail--ok"><IconCheck size={14} /> Connected</span>
+                  ) : u.gmailStatus ? (
+                    // Connected once, but the grant stopped working (revoked,
+                    // expired refresh token, …): the user must reconnect.
+                    <span className="au-gmail au-gmail--no" title="The Gmail connection stopped working — the user needs to reconnect Gmail.">
+                      <IconAlert size={14} /> {u.gmailStatus === 'revoked' ? 'Revoked' : u.gmailStatus === 'expired' ? 'Expired' : 'Error'}
+                    </span>
                   ) : (
                     <span className="au-gmail au-gmail--no"><IconAlert size={14} /> None</span>
                   )}
