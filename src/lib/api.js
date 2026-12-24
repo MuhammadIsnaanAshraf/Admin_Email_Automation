@@ -39,6 +39,23 @@ export function getMe() {
   return request('/auth/me')
 }
 
+/* After a sign-in: is this account an admin? Resolves true / false, and
+   throws a readable error when the backend can't be reached — so a server
+   that is down is never reported as "this account is not an admin". */
+export async function checkAdmin() {
+  let me
+  try {
+    me = await getMe()
+  } catch (err) {
+    if (err.status === 401 || err.status === 403) return false
+    if (!err.status) {
+      throw new Error(`Signed in, but the Zenviqo server (${API_URL}) isn't reachable. Make sure the backend is running, then try again.`)
+    }
+    throw new Error(`Signed in, but the server couldn't load your account (${err.message}). Try again in a moment.`)
+  }
+  return me?.role === 'admin'
+}
+
 export function logout() {
   return request('/auth/logout', { method: 'POST' })
 }

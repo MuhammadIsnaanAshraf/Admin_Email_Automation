@@ -68,3 +68,37 @@
   color: var(--text-dim);
   margin-top: 4px;
 }
+
+/* Email + password form */
+.al-form { width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.al-field { display: flex; flex-direction: column; gap: 6px; }
+.al-field__label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+.al-input {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-strong);
+  font-family: var(--sans);
+  font-size: 14px;
+  outline: none;
+}
+.al-input:focus { border-color: var(--accent); }
+.al-card__btn:disabled { opacity: 0.6; cursor: default; }
+.al-card__btn--ghost { margin-top: 0; background: transparent; color: var(--text-strong); border: 1px solid var(--border-strong); }
+.al-link {
+  align-self: center;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.al-link:hover { color: var(--text-strong); }
+.al-divider { width: 100%; display: flex; align-items: center; gap: 10px; color: var(--text-dim); font-size: 12px; }
+.al-divider::before, .al-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.al-msg { font-size: 13px; line-height: 1.45; padding: 9px 12px; border-radius: var(--r-sm); }
+.al-msg--error { color: var(--danger); background: var(--danger-bg); }
+.al-msg--info { color: var(--text-muted); background: var(--surface-2); }

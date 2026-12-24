@@ -5,6 +5,7 @@ import RequireAdmin from './auth/RequireAdmin.jsx'
 import DashboardLayout from './layout/DashboardLayout.jsx'
 import AdminLogin from './pages/AdminLogin.jsx'
 import AuthCallback from './pages/AuthCallback.jsx'
+import ResetPassword from './pages/ResetPassword.jsx'
 import AdminDashboard from './pages/AdminDashboard.jsx'
 import AdminUsers from './pages/AdminUsers.jsx'
 import UserDetail from './pages/UserDetail.jsx'
@@ -27,6 +28,7 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<AdminLogin />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           <Route element={<RequireAuth />}>
             <Route element={<RequireAdmin />}>
